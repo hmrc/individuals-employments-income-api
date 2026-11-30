@@ -24,12 +24,12 @@ import cats.data.Validated
 import cats.implicits.*
 import config.EmploymentsAppConfig
 import play.api.libs.json.JsValue
-import model.request.{CreateAmendNonPayeEmploymentIncomeRequest, CreateAmendNonPayeEmploymentRequestBody}
+import model.request.{CreateAmendNonPayeEmploymentIncomeRequest, CreateAmendNonPayeEmploymentIncomeRequestBody}
 
 import java.time.Clock
 
 object CreateAmendNonPayeEmploymentIncomeValidator {
-  private val resolveJson = ResolveNonEmptyJsonObject.resolver[CreateAmendNonPayeEmploymentRequestBody]
+  private val resolveJson = ResolveNonEmptyJsonObject.resolver[CreateAmendNonPayeEmploymentIncomeRequestBody]
 
 }
 

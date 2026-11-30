@@ -30,7 +30,7 @@ trait MockDeleteNonPayeEmploymentIncomeConnector extends TestSuite with MockFact
   val mockDeleteNonPayeEmploymentIncomeConnector: DeleteNonPayeEmploymentIncomeConnector =
     mock[DeleteNonPayeEmploymentIncomeConnector]
 
-  object MockDeleteNonPayeEmploymentConnector {
+  object MockDeleteNonPayeEmploymentIncomeConnector {
 
     def deleteNonPayeEmployment(requestData: DeleteNonPayeEmploymentIncomeRequest): CallHandler[Future[DownstreamOutcome[Unit]]] = {
       (

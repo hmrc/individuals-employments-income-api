@@ -29,7 +29,7 @@ trait MockCreateAmendNonPayeEmploymentIncomeConnector extends TestSuite with Moc
 
   val mockConnector: CreateAmendNonPayeEmploymentIncomeConnector = mock[CreateAmendNonPayeEmploymentIncomeConnector]
 
-  object MockCreateAmendNonPayeEmploymentConnector {
+  object MockCreateAmendNonPayeEmploymentIncomeConnector {
 
     def createAndAmend(request: CreateAmendNonPayeEmploymentIncomeRequest): CallHandler[Future[DownstreamOutcome[Unit]]] = {
       (mockConnector

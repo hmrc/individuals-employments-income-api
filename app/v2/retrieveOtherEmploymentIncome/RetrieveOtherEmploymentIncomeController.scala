@@ -34,12 +34,12 @@ class RetrieveOtherEmploymentIncomeController @Inject() (val authService: Enrolm
                                                          val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
-  val endpointName = "retrieve-other-employment"
+  val endpointName = "retrieve-other-employment-income"
 
   implicit val endpointLogContext: EndpointLogContext =
     EndpointLogContext(
-      controllerName = "RetrieveOtherEmploymentController",
-      endpointName = "retrieveOtherEmployment"
+      controllerName = "RetrieveOtherEmploymentIncomeController",
+      endpointName = "retrieveOtherEmploymentIncome"
     )
 
   def retrieveOther(nino: String, taxYear: String): Action[AnyContent] =

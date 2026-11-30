@@ -41,7 +41,7 @@ class DeleteStudentLoanBIKController @Inject() (val authService: EnrolmentsAuthS
   implicit val endpointLogContext: EndpointLogContext =
     EndpointLogContext(
       controllerName = "DeleteStudentLoanBIKController",
-      endpointName = "DeleteStudentLoanBIK"
+      endpointName = "deleteStudentLoanBenefitsInKind"
     )
 
   def DeleteStudentLoanBIK(nino: String, taxYear: String, employmentId: String): Action[AnyContent] =

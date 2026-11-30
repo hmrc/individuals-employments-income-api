@@ -48,7 +48,7 @@ class RetrieveEmploymentAndFinancialDetailsControllerSpec
     source = MtdSourceEnum.latest
   )
 
-  "RetrieveFinancialDetailsController" should {
+  "RetrieveEmploymentAndFinancialDetailsController" should {
     "return OK" when {
       "happy path" in new Test {
         willUseValidator(returningSuccess(requestData))

@@ -43,12 +43,12 @@ class RetrieveNonPayeEmploymentIncomeServiceSpec extends ServiceSpec {
 
   }
 
-  "RetrieveNonPayeEmploymentService" when {
+  "RetrieveNonPayeEmploymentIncomeService" when {
     "retrieveNonPayeEmployment" must {
       "return correct result for a success" in new Test {
         val outcome = Right(ResponseWrapper(correlationId, responseModel))
 
-        MockRetrieveNonPayeEmploymentConnector
+        MockRetrieveNonPayeEmploymentIncomeConnector
           .retrieveNonPayeEmployment(requestData)
           .returns(Future.successful(outcome))
 
@@ -60,7 +60,7 @@ class RetrieveNonPayeEmploymentIncomeServiceSpec extends ServiceSpec {
         def serviceError(downstreamErrorCode: String, error: MtdError): Unit =
           s"a $downstreamErrorCode error is returned from the service" in new Test {
 
-            MockRetrieveNonPayeEmploymentConnector
+            MockRetrieveNonPayeEmploymentIncomeConnector
               .retrieveNonPayeEmployment(requestData)
               .returns(Future.successful(Left(ResponseWrapper(correlationId, DownstreamErrors.single(DownstreamErrorCode(downstreamErrorCode))))))
 

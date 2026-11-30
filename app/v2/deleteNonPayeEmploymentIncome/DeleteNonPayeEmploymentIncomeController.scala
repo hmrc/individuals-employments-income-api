@@ -23,9 +23,10 @@ import api.services.{AuditService, EnrolmentsAuthService, MtdIdLookupService}
 import api.utils.IdGenerator
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
 
-import javax.inject.Inject
+import javax.inject.{Inject, Singleton}
 import scala.concurrent.ExecutionContext
 
+@Singleton
 class DeleteNonPayeEmploymentIncomeController @Inject() (val authService: EnrolmentsAuthService,
                                                          val lookupService: MtdIdLookupService,
                                                          validatorFactory: DeleteNonPayeEmploymentIncomeValidatorFactory,
@@ -35,12 +36,12 @@ class DeleteNonPayeEmploymentIncomeController @Inject() (val authService: Enrolm
                                                          val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
-  val endpointName = "delete-non-paye-employment"
+  val endpointName = "delete-non-paye-employment-income"
 
   implicit val endpointLogContext: EndpointLogContext =
     EndpointLogContext(
-      controllerName = "DeleteNonPayeEmploymentController",
-      endpointName = "delete"
+      controllerName = "DeleteNonPayeEmploymentIncomeController",
+      endpointName = "deleteNonPayeEmploymentIncome"
     )
 
   def delete(nino: String, taxYear: String): Action[AnyContent] =

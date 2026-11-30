@@ -22,9 +22,8 @@ import api.models.errors.*
 import cats.data.Validated
 import cats.implicits.*
 import common.errors.*
-import common.validators.resolvers.{ShareOptionSchemeTypeResolver, SharesAwardedOrReceivedSchemeTypeResolver}
 import v2.createAmendOtherEmploymentIncome.model.request.*
-import common.validators.resolvers.EmploymentsIncomeValidators.*
+import v2.common.validators.resolvers.EmploymentsIncomeValidators.*
 
 object CreateAmendOtherEmploymentIncomeRulesValidator extends RulesValidator[CreateAmendOtherEmploymentIncomeRequest] with ResolverSupport {
 

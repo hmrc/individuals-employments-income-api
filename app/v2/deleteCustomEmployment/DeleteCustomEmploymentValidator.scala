@@ -21,9 +21,9 @@ import api.controllers.validators.resolvers.{ResolveDetailedTaxYear, ResolveNino
 import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.*
-import common.validators.resolvers.ResolveEmploymentId
 import config.EmploymentsAppConfig
 import model.request.DeleteCustomEmploymentRequest
+import v2.common.validators.resolvers.ResolveEmploymentId
 
 class DeleteCustomEmploymentValidator(nino: String, taxYear: String, employmentId: String, appConfig: EmploymentsAppConfig)
     extends Validator[DeleteCustomEmploymentRequest]

@@ -48,7 +48,7 @@ class RetrieveStudentLoanBIKControllerSpec
     employmentId = EmploymentId(employmentId)
   )
 
-  "RetrieveStudentLoansBIKController" should {
+  "RetrieveStudentLoanBIKController" should {
     "return OK" when {
       "the request is valid" in new Test {
         willUseValidator(returningSuccess(requestData))

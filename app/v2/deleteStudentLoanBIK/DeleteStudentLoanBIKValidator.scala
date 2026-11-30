@@ -22,7 +22,7 @@ import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.*
-import common.validators.resolvers.ResolveEmploymentId
+import v2.common.validators.resolvers.ResolveEmploymentId
 import v2.deleteStudentLoanBIK.model.request.DeleteStudentLoanBIKRequest
 
 class DeleteStudentLoanBIKValidator(nino: String, taxYear: String, employmentId: String)

@@ -23,16 +23,16 @@ import cats.data.Validated
 import cats.implicits.*
 import config.EmploymentsAppConfig
 import play.api.libs.json.JsValue
-import v2.createAmendOtherEmploymentIncome.model.request.{CreateAmendOtherEmploymentIncomeRequest, AmendOtherEmploymentRequestBody}
+import v2.createAmendOtherEmploymentIncome.model.request.{CreateAmendOtherEmploymentIncomeRequest, CreateAmendOtherEmploymentIncomeRequestBody}
 
-object AmendOtherEmploymentValidator {
-  private val resolveJson = ResolveNonEmptyJsonObject.resolver[AmendOtherEmploymentRequestBody]
+object CreateAmendOtherEmploymentIncomeValidator {
+  private val resolveJson = ResolveNonEmptyJsonObject.resolver[CreateAmendOtherEmploymentIncomeRequestBody]
 }
 
-class AmendOtherEmploymentValidator(nino: String, taxYear: String, body: JsValue, appConfig: EmploymentsAppConfig)
+class CreateAmendOtherEmploymentIncomeValidator(nino: String, taxYear: String, body: JsValue, appConfig: EmploymentsAppConfig)
     extends Validator[CreateAmendOtherEmploymentIncomeRequest]
     with ResolverSupport {
-  import AmendOtherEmploymentValidator.*
+  import CreateAmendOtherEmploymentIncomeValidator.*
 
   private val resolveTaxYear = ResolveDetailedTaxYear(minimumTaxYear = appConfig.minimumPermittedTaxYear)
 

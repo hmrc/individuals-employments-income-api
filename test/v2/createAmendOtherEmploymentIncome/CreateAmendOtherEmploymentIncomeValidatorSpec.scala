@@ -23,7 +23,7 @@ import api.utils.UnitSpec
 import common.errors.*
 import config.MockEmploymentsAppConfig
 import play.api.libs.json.*
-import v2.createAmendOtherEmploymentIncome.model.request.{AmendOtherEmploymentRequestBody, CreateAmendOtherEmploymentIncomeRequest}
+import v2.createAmendOtherEmploymentIncome.model.request.{CreateAmendOtherEmploymentIncomeRequest, CreateAmendOtherEmploymentIncomeRequestBody}
 
 class CreateAmendOtherEmploymentIncomeValidatorSpec extends UnitSpec with JsonErrorValidators with MockEmploymentsAppConfig {
 
@@ -122,7 +122,7 @@ class CreateAmendOtherEmploymentIncomeValidatorSpec extends UnitSpec with JsonEr
     def validate(nino: String = validNino,
                  taxYear: String = validTaxYear,
                  body: JsValue = validRequestBodyJson): Either[ErrorWrapper, CreateAmendOtherEmploymentIncomeRequest] =
-      new AmendOtherEmploymentValidator(nino, taxYear, body, mockEmploymentsConfig)
+      new CreateAmendOtherEmploymentIncomeValidator(nino, taxYear, body, mockEmploymentsConfig)
         .validateAndWrapResult()
 
     def singleError(error: MtdError): Left[ErrorWrapper, Nothing] = Left(ErrorWrapper(correlationId, error))
@@ -151,7 +151,7 @@ class CreateAmendOtherEmploymentIncomeValidatorSpec extends UnitSpec with JsonEr
     "return a request object" when {
       "valid" in new Test {
         validate() shouldBe Right(
-          CreateAmendOtherEmploymentIncomeRequest(parsedNino, parsedTaxYear, validRequestBodyJson.as[AmendOtherEmploymentRequestBody]))
+          CreateAmendOtherEmploymentIncomeRequest(parsedNino, parsedTaxYear, validRequestBodyJson.as[CreateAmendOtherEmploymentIncomeRequestBody]))
       }
     }
 

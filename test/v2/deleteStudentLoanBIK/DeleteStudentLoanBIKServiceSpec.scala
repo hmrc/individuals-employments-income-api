@@ -33,12 +33,12 @@ class DeleteStudentLoanBIKServiceSpec extends ServiceSpec {
   private val taxYear      = TaxYear.fromMtd("2019-20")
   private val employmentId = EmploymentId("4557ecb5-fd32-48cc-81f5-e6acd1099f3c")
 
-  "DeleteStudentLoansBIKService" when {
+  "DeleteStudentLoanBIKService" when {
     "delete" must {
       "return correct result for a success" in new Test {
         val outcome: Right[Nothing, ResponseWrapper[Unit]] = Right(ResponseWrapper(correlationId, ()))
 
-        MockDeleteStudentLoansBIKConnector
+        MockDeleteStudentLoanBIKConnector
           .delete(request)
           .returns(Future.successful(outcome))
 
@@ -53,7 +53,7 @@ class DeleteStudentLoanBIKServiceSpec extends ServiceSpec {
           s"a $downstreamErrorCode error is returned from the service" in new Test {
             val outcome: Left[ErrorWrapper, Nothing] = Left(ErrorWrapper(correlationId, error))
 
-            MockDeleteStudentLoansBIKConnector
+            MockDeleteStudentLoanBIKConnector
               .delete(request)
               .returns(Future.successful(Left(ResponseWrapper(correlationId, DownstreamErrors.single(DownstreamErrorCode(downstreamErrorCode))))))
 
@@ -87,7 +87,7 @@ class DeleteStudentLoanBIKServiceSpec extends ServiceSpec {
     implicit val logContext: EndpointLogContext = EndpointLogContext("c", "ep")
 
     val service: DeleteStudentLoanBIKService = new DeleteStudentLoanBIKService(
-      connector = mockDeleteStudentLoansBIKConnector
+      connector = mockDeleteStudentLoanBIKConnector
     )
 
   }

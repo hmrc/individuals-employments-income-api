@@ -29,7 +29,7 @@ trait MockDeleteStudentLoanBIKService extends TestSuite with MockFactory {
 
   val mockDeleteStudentLoanBIKService: DeleteStudentLoanBIKService = mock[DeleteStudentLoanBIKService]
 
-  object MockDeleteStudentLoansBIKService {
+  object MockDeleteStudentLoanBIKService {
 
     def delete(requestData: DeleteStudentLoanBIKRequest): CallHandler[Future[ServiceOutcome[Unit]]] = {
       (

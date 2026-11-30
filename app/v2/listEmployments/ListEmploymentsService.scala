@@ -21,7 +21,7 @@ import api.models.errors.{MtdError, *}
 import api.services.{BaseService, ServiceOutcome}
 import cats.implicits.*
 import model.request.ListEmploymentsRequest
-import model.response.ListEmploymentResponse
+import model.response.ListEmploymentsResponse
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -30,7 +30,7 @@ import scala.concurrent.{ExecutionContext, Future}
 class ListEmploymentsService @Inject() (connector: ListEmploymentsConnector) extends BaseService {
 
   def listEmployments(
-      request: ListEmploymentsRequest)(implicit ctx: RequestContext, ec: ExecutionContext): Future[ServiceOutcome[ListEmploymentResponse]] =
+      request: ListEmploymentsRequest)(implicit ctx: RequestContext, ec: ExecutionContext): Future[ServiceOutcome[ListEmploymentsResponse]] =
     connector.listEmployments(request).map(_.leftMap(mapDownstreamErrors(downstreamErrorMap)))
 
   private val downstreamErrorMap: Map[String, MtdError] = {

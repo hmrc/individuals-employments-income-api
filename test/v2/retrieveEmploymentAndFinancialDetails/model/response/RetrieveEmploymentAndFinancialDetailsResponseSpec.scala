@@ -22,9 +22,9 @@ import v2.retrieveEmploymentAndFinancialDetails.RetrieveEmploymentAndFinancialDe
 
 class RetrieveEmploymentAndFinancialDetailsResponseSpec extends UnitSpec {
 
-  "RetrieveFinancialDetailsResponse" when {
+  "RetrieveEmploymentAndFinancialDetailsResponse" when {
     "read from valid JSON" should {
-      "produce the expected 'RetrieveFinancialDetailsResponse' object" in {
+      "produce the expected 'RetrieveEmploymentAndFinancialDetailsResponse' object" in {
         downstreamJson.as[RetrieveEmploymentAndFinancialDetailsResponse] shouldBe model
       }
     }

@@ -22,7 +22,7 @@ import org.scalamock.handlers.CallHandler
 import org.scalamock.scalatest.MockFactory
 import org.scalatest.TestSuite
 import v2.listEmployments.model.request.ListEmploymentsRequest
-import v2.listEmployments.model.response.ListEmploymentResponse
+import v2.listEmployments.model.response.ListEmploymentsResponse
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -32,7 +32,7 @@ trait MockListEmploymentsService extends TestSuite with MockFactory {
 
   object MockListEmploymentsService {
 
-    def listEmployments(requestData: ListEmploymentsRequest): CallHandler[Future[ServiceOutcome[ListEmploymentResponse]]] = {
+    def listEmployments(requestData: ListEmploymentsRequest): CallHandler[Future[ServiceOutcome[ListEmploymentsResponse]]] = {
       (mockListEmploymentsService
         .listEmployments(_: ListEmploymentsRequest)(_: RequestContext, _: ExecutionContext))
         .expects(requestData, *, *)

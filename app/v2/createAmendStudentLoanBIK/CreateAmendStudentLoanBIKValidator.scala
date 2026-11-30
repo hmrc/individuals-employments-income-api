@@ -22,8 +22,8 @@ import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.catsSyntaxTuple4Semigroupal
-import common.validators.resolvers.ResolveEmploymentId
 import play.api.libs.json.JsValue
+import v2.common.validators.resolvers.ResolveEmploymentId
 import v2.createAmendStudentLoanBIK.model.request.{CreateAmendStudentLoanBIKRequest, CreateAmendStudentLoanBIKRequestBody}
 
 object CreateAmendStudentLoanBIKValidator {

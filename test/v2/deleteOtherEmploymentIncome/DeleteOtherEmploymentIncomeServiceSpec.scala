@@ -32,12 +32,12 @@ class DeleteOtherEmploymentIncomeServiceSpec extends ServiceSpec {
     taxYear = TaxYear.fromMtd("2023-24")
   )
 
-  "DeleteOtherEmploymentIncomeServiceSpec" when {
+  "DeleteOtherEmploymentIncomeService" when {
     "the downstream delete request is successful" must {
       "return a success result" in new Test {
         val outcome: Right[Nothing, ResponseWrapper[Unit]] = Right(ResponseWrapper(correlationId, ()))
 
-        DeleteOtherEmploymentIncomeConnector
+        MockDeleteOtherEmploymentIncomeConnector
           .deleteOtherEmploymentIncome(deleteRequest)
           .returns(Future.successful(outcome))
 
@@ -49,7 +49,7 @@ class DeleteOtherEmploymentIncomeServiceSpec extends ServiceSpec {
         def serviceError(downstreamErrorCode: String, error: MtdError): Unit = {
 
           s"downstream returns $downstreamErrorCode" in new Test {
-            DeleteOtherEmploymentIncomeConnector
+            MockDeleteOtherEmploymentIncomeConnector
               .deleteOtherEmploymentIncome(deleteRequest)
               .returns(Future.successful(Left(ResponseWrapper(correlationId, DownstreamErrors.single(DownstreamErrorCode(downstreamErrorCode))))))
 
@@ -81,7 +81,7 @@ class DeleteOtherEmploymentIncomeServiceSpec extends ServiceSpec {
     implicit val logContext: EndpointLogContext = EndpointLogContext("c", "ep")
 
     val deleteService: DeleteOtherEmploymentIncomeService =
-      new DeleteOtherEmploymentIncomeService(deleteOtherEmploymentIncomeConnector)
+      new DeleteOtherEmploymentIncomeService(mockDeleteOtherEmploymentIncomeConnector)
 
   }
 

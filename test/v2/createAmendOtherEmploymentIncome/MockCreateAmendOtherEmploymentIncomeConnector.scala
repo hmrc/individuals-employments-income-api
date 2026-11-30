@@ -29,7 +29,7 @@ trait MockCreateAmendOtherEmploymentIncomeConnector extends TestSuite with MockF
 
   val mockCreateAmendOtherEmploymentIncomeConnector: CreateAmendOtherEmploymentIncomeConnector = mock[CreateAmendOtherEmploymentIncomeConnector]
 
-  object MockAmendOtherEmploymentConnector {
+  object MockCreateAmendOtherEmploymentIncomeConnector {
 
     def amendOtherEmployment(request: CreateAmendOtherEmploymentIncomeRequest): CallHandler[Future[DownstreamOutcome[Unit]]] = {
       (

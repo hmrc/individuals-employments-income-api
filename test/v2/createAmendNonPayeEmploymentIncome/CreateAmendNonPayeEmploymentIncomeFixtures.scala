@@ -16,11 +16,11 @@
 
 package v2.createAmendNonPayeEmploymentIncome
 
-import v2.createAmendNonPayeEmploymentIncome.model.request.CreateAmendNonPayeEmploymentRequestBody
+import v2.createAmendNonPayeEmploymentIncome.model.request.CreateAmendNonPayeEmploymentIncomeRequestBody
 
 object CreateAmendNonPayeEmploymentIncomeFixtures {
 
-  val requestBodyModel: CreateAmendNonPayeEmploymentRequestBody =
-    CreateAmendNonPayeEmploymentRequestBody(tips = 100.23)
+  val requestBodyModel: CreateAmendNonPayeEmploymentIncomeRequestBody =
+    CreateAmendNonPayeEmploymentIncomeRequestBody(tips = 100.23)
 
 }

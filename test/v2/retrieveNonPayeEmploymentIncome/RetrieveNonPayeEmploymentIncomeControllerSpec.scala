@@ -52,7 +52,7 @@ class RetrieveNonPayeEmploymentIncomeControllerSpec
       "the request is valid" in new Test {
         willUseValidator(returningSuccess(requestData))
 
-        MockRetrieveNonPayeEmploymentService
+        MockRetrieveNonPayeEmploymentIncomeService
           .retrieveNonPayeEmployment(requestData)
           .returns(Future.successful(Right(ResponseWrapper(correlationId, responseModel))))
 
@@ -70,7 +70,7 @@ class RetrieveNonPayeEmploymentIncomeControllerSpec
       "the service returns an error" in new Test {
         willUseValidator(returningSuccess(requestData))
 
-        MockRetrieveNonPayeEmploymentService
+        MockRetrieveNonPayeEmploymentIncomeService
           .retrieveNonPayeEmployment(requestData)
           .returns(Future.successful(Left(ErrorWrapper(correlationId, RuleTaxYearNotSupportedError))))
 

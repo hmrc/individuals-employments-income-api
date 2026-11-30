@@ -50,12 +50,12 @@ class DeleteStudentLoanBIKControllerSpec
     employmentId = EmploymentId(employmentId)
   )
 
-  "DeleteStudentLoansBIKController" should {
+  "DeleteStudentLoanBIKController" should {
     "return NO_content" when {
       "happy path" in new Test {
         willUseValidator(returningSuccess(requestData))
 
-        MockDeleteStudentLoansBIKService
+        MockDeleteStudentLoanBIKService
           .delete(requestData)
           .returns(Future.successful(Right(ResponseWrapper(correlationId, ()))))
 
@@ -73,7 +73,7 @@ class DeleteStudentLoanBIKControllerSpec
       "service returns an error" in new Test {
         willUseValidator(returningSuccess(requestData))
 
-        MockDeleteStudentLoansBIKService
+        MockDeleteStudentLoanBIKService
           .delete(requestData)
           .returns(Future.successful(Left(ErrorWrapper(correlationId, NotFoundError))))
 

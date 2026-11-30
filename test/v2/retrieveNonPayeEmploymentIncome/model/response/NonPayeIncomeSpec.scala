@@ -40,7 +40,7 @@ class NonPayeIncomeSpec extends UnitSpec {
   val model: NonPayeIncome =
     NonPayeIncome(Some(7654.32))
 
-  "RetrieveAllResidentialPropertyCgtResponse" when {
+  "NonPayeIncome" when {
     "Reads" should {
       "return a valid object" when {
         "a valid json is supplied" in {

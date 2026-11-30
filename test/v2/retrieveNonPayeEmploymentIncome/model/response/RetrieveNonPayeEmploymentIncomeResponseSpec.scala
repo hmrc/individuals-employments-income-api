@@ -57,7 +57,7 @@ class RetrieveNonPayeEmploymentIncomeResponseSpec extends UnitSpec {
       Some(NonPayeIncome(Some(653.34)))
     )
 
-  "RetrieveAllResidentialPropertyCgtResponse" when {
+  "RetrieveNonPayeEmploymentIncomeResponse" when {
     "Reads" should {
       "return a valid object" when {
         "a valid json is supplied" in {

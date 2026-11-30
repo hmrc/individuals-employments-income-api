@@ -98,7 +98,7 @@ class CreateAmendOtherEmploymentIncomeRequestBodySpec extends UnitSpec {
     )
   )
 
-  private val requestBodyModel = AmendOtherEmploymentRequestBody(
+  private val requestBodyModel = CreateAmendOtherEmploymentIncomeRequestBody(
     Some(shareOptionModel),
     Some(sharesAwardedOrReceivedModel),
     Some(disability),
@@ -106,9 +106,9 @@ class CreateAmendOtherEmploymentIncomeRequestBodySpec extends UnitSpec {
     Some(lumpSums)
   )
 
-  "AmendOtherEmploymentRequestBody" when {
+  "CreateAmendOtherEmploymentIncomeRequestBody" when {
     "read from valid JSON" should {
-      "produce the expected AmendOtherEmploymentRequestBody object" in {
+      "produce the expected CreateAmendOtherEmploymentIncomeRequestBody object" in {
         Json
           .parse(
             """
@@ -192,12 +192,12 @@ class CreateAmendOtherEmploymentIncomeRequestBodySpec extends UnitSpec {
             |}
             """.stripMargin
           )
-          .as[AmendOtherEmploymentRequestBody] shouldBe requestBodyModel
+          .as[CreateAmendOtherEmploymentIncomeRequestBody] shouldBe requestBodyModel
       }
     }
 
     "read from valid JSON with empty shareOption, sharesAwardedOrReceived and/or lumpSums arrays" should {
-      "produce an AmendOtherEmploymentRequestBody object with empty array fields" in {
+      "produce an CreateAmendOtherEmploymentIncomeRequestBody object with empty array fields" in {
         val json = Json.parse(
           """
           |{
@@ -208,7 +208,7 @@ class CreateAmendOtherEmploymentIncomeRequestBodySpec extends UnitSpec {
         """.stripMargin
         )
 
-        json.as[AmendOtherEmploymentRequestBody] shouldBe AmendOtherEmploymentRequestBody(
+        json.as[CreateAmendOtherEmploymentIncomeRequestBody] shouldBe CreateAmendOtherEmploymentIncomeRequestBody(
           shareOption = Some(Seq.empty),
           sharesAwardedOrReceived = Some(Seq.empty),
           disability = None,
@@ -246,7 +246,7 @@ class CreateAmendOtherEmploymentIncomeRequestBodySpec extends UnitSpec {
       """.stripMargin
         )
 
-        json.validate[AmendOtherEmploymentRequestBody] shouldBe a[JsError]
+        json.validate[CreateAmendOtherEmploymentIncomeRequestBody] shouldBe a[JsError]
       }
     }
 

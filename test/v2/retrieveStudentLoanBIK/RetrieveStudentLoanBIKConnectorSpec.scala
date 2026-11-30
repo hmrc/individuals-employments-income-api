@@ -35,7 +35,7 @@ class RetrieveStudentLoanBIKConnectorSpec extends ConnectorSpec {
   private val downstreamTaxYear: String = "24-25"
   private val employmentId              = "4557ecb5-fd32-48cc-81f5-e6acd1099f3c"
 
-  "RetrieveStudentLoanBIKContnectorSpec" should {
+  "RetrieveStudentLoanBIKConnector" should {
     "return a 200 for success scenario" in new HipTest with Test {
 
       willGet(url"$baseUrl/itsa/income-tax/v1/$downstreamTaxYear/student-loan/payrolled-benefits/$nino/$employmentId")

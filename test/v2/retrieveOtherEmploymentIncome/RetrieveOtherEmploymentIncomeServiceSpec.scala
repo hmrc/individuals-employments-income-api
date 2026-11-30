@@ -34,13 +34,13 @@ class RetrieveOtherEmploymentIncomeServiceSpec extends ServiceSpec {
     taxYear = TaxYear.fromMtd("2023-24")
   )
 
-  "RetrieveOtherEmploymentIncomeSpec" when {
+  "RetrieveOtherEmploymentIncomeService" when {
     "the downstream retrieve request is successful" must {
       "return a success result" in new Test {
         val outcome: Right[Nothing, ResponseWrapper[RetrieveOtherEmploymentIncomeResponse]] =
           Right(ResponseWrapper(correlationId, retrieveOtherResponseModel))
 
-        RetrieveOtherEmploymentIncomeConnector
+        MockRetrieveOtherEmploymentIncomeConnector
           .retrieveOtherEmploymentIncome(retrieveRequest)
           .returns(Future.successful(outcome))
 
@@ -50,7 +50,7 @@ class RetrieveOtherEmploymentIncomeServiceSpec extends ServiceSpec {
       "map errors according to spec" when {
         def serviceError(downstreamErrorCode: String, error: MtdError): Unit = {
           s"downstream returns $downstreamErrorCode" in new Test {
-            RetrieveOtherEmploymentIncomeConnector
+            MockRetrieveOtherEmploymentIncomeConnector
               .retrieveOtherEmploymentIncome(retrieveRequest)
               .returns(Future.successful(Left(ResponseWrapper(correlationId, DownstreamErrors.single(DownstreamErrorCode(downstreamErrorCode))))))
 
@@ -83,7 +83,7 @@ class RetrieveOtherEmploymentIncomeServiceSpec extends ServiceSpec {
     implicit val logContext: EndpointLogContext = EndpointLogContext("c", "ep")
 
     val retrieveService: RetrieveOtherEmploymentIncomeService =
-      new RetrieveOtherEmploymentIncomeService(retrieveOtherEmploymentIncomeConnector)
+      new RetrieveOtherEmploymentIncomeService(mockRetrieveOtherEmploymentIncomeConnector)
 
   }
 

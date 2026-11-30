@@ -21,13 +21,13 @@ import api.models.domain.{Nino, TaxYear}
 import api.models.errors.{InternalError, NinoFormatError}
 import api.models.outcomes.ResponseWrapper
 import uk.gov.hmrc.http.StringContextOps
-import v2.createAmendOtherEmploymentIncome.model.request.{AmendOtherEmploymentRequestBody, CreateAmendOtherEmploymentIncomeRequest}
+import v2.createAmendOtherEmploymentIncome.model.request.{CreateAmendOtherEmploymentIncomeRequestBody, CreateAmendOtherEmploymentIncomeRequest}
 
 import scala.concurrent.Future
 
 class CreateAmendOtherEmploymentIncomeConnectorSpec extends ConnectorSpec {
 
-  "AmendOtherEmploymentConnector" should {
+  "CreateAmendOtherEmploymentIncomeConnector" should {
     "return the expected response for a non-TYS request" when {
       "a valid request is made" in new DesTest with Test {
         def taxYear: TaxYear = TaxYear.fromMtd("2019-20")
@@ -35,7 +35,7 @@ class CreateAmendOtherEmploymentIncomeConnectorSpec extends ConnectorSpec {
 
         willPut(
           url = url"$baseUrl/income-tax/income/other/employments/$nino/2019-20",
-          body = amendOtherEmploymentRequestBody
+          body = createAmendOtherEmploymentIncomeRequestBody
         ).returns(Future.successful(outcome))
 
         await(connector.amendOtherEmployment(createAmendOtherEmploymentIncomeRequest)) shouldBe outcome
@@ -48,7 +48,7 @@ class CreateAmendOtherEmploymentIncomeConnectorSpec extends ConnectorSpec {
 
         willPut(
           url = url"$baseUrl/income-tax/income/other/employments/$nino/2019-20",
-          body = amendOtherEmploymentRequestBody
+          body = createAmendOtherEmploymentIncomeRequestBody
         ).returns(Future.successful(outcome))
 
         await(connector.amendOtherEmployment(createAmendOtherEmploymentIncomeRequest)) shouldBe outcome
@@ -61,7 +61,7 @@ class CreateAmendOtherEmploymentIncomeConnectorSpec extends ConnectorSpec {
 
         willPut(
           url = url"$baseUrl/income-tax/income/other/employments/$nino/2019-20",
-          body = amendOtherEmploymentRequestBody
+          body = createAmendOtherEmploymentIncomeRequestBody
         ).returns(Future.successful(outcome))
 
         await(connector.amendOtherEmployment(createAmendOtherEmploymentIncomeRequest)) shouldBe outcome
@@ -74,7 +74,7 @@ class CreateAmendOtherEmploymentIncomeConnectorSpec extends ConnectorSpec {
 
         willPut(
           url = url"$baseUrl/income-tax/income/other/employments/23-24/$nino",
-          body = amendOtherEmploymentRequestBody
+          body = createAmendOtherEmploymentIncomeRequestBody
         ).returns(Future.successful(outcome))
 
         await(connector.amendOtherEmployment(createAmendOtherEmploymentIncomeRequest)) shouldBe outcome
@@ -89,14 +89,14 @@ class CreateAmendOtherEmploymentIncomeConnectorSpec extends ConnectorSpec {
 
     protected val nino: String = "AA111111A"
 
-    protected val amendOtherEmploymentRequestBody: AmendOtherEmploymentRequestBody =
-      AmendOtherEmploymentRequestBody(None, None, None, None, None)
+    protected val createAmendOtherEmploymentIncomeRequestBody: CreateAmendOtherEmploymentIncomeRequestBody =
+      CreateAmendOtherEmploymentIncomeRequestBody(None, None, None, None, None)
 
     protected val createAmendOtherEmploymentIncomeRequest: CreateAmendOtherEmploymentIncomeRequest =
       CreateAmendOtherEmploymentIncomeRequest(
         nino = Nino(nino),
         taxYear = taxYear,
-        body = amendOtherEmploymentRequestBody
+        body = createAmendOtherEmploymentIncomeRequestBody
       )
 
     val connector: CreateAmendOtherEmploymentIncomeConnector = new CreateAmendOtherEmploymentIncomeConnector(

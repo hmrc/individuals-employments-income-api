@@ -23,7 +23,7 @@ import api.connectors.httpparsers.StandardDownstreamHttpParser.reads
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
 import model.request.ListEmploymentsRequest
-import model.response.ListEmploymentResponse
+import model.response.ListEmploymentsResponse
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -34,13 +34,13 @@ class ListEmploymentsConnector @Inject() (val http: HttpClientV2, val appConfig:
   def listEmployments(request: ListEmploymentsRequest)(implicit
       hc: HeaderCarrier,
       ec: ExecutionContext,
-      correlationId: String): Future[DownstreamOutcome[ListEmploymentResponse]] = {
+      correlationId: String): Future[DownstreamOutcome[ListEmploymentsResponse]] = {
 
     val nino    = request.nino.nino
     val taxYear = request.taxYear
 
-    val downstreamUri: DownstreamUri[ListEmploymentResponse] =
-      HipUri[ListEmploymentResponse](s"itsd/income/employments/$nino?taxYear=${taxYear.asTysDownstream}")
+    val downstreamUri: DownstreamUri[ListEmploymentsResponse] =
+      HipUri[ListEmploymentsResponse](s"itsd/income/employments/$nino?taxYear=${taxYear.asTysDownstream}")
 
     get(downstreamUri)
   }

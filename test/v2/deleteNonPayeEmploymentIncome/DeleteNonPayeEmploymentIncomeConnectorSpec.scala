@@ -29,7 +29,7 @@ class DeleteNonPayeEmploymentIncomeConnectorSpec extends EmploymentsConnectorSpe
 
   val nino: String = "AA111111A"
 
-  "DeleteNonPayeEmploymentConnectorSpec" when {
+  "DeleteNonPayeEmploymentIncomeConnector" when {
     "deleteNonPayeEmployment is called" must {
       "return a 200 for success scenario" in new Api1661Test with Test {
         def taxYear: TaxYear = TaxYear.fromMtd("2018-19")

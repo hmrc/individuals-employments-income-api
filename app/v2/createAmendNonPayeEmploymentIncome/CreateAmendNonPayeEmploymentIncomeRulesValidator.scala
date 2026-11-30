@@ -19,8 +19,8 @@ package v2.createAmendNonPayeEmploymentIncome
 import api.controllers.validators.RulesValidator
 import api.models.errors.MtdError
 import cats.data.Validated
-import model.request.{CreateAmendNonPayeEmploymentIncomeRequest, CreateAmendNonPayeEmploymentRequestBody}
-import common.validators.resolvers.EmploymentsIncomeValidators.validateNonNegativeNumber
+import model.request.{CreateAmendNonPayeEmploymentIncomeRequest, CreateAmendNonPayeEmploymentIncomeRequestBody}
+import v2.common.validators.resolvers.EmploymentsIncomeValidators.validateNonNegativeNumber
 
 object CreateAmendNonPayeEmploymentIncomeRulesValidator extends RulesValidator[CreateAmendNonPayeEmploymentIncomeRequest] {
 
@@ -31,7 +31,7 @@ object CreateAmendNonPayeEmploymentIncomeRulesValidator extends RulesValidator[C
     validateBody(body).onSuccess(parsed)
   }
 
-  private def validateBody(body: CreateAmendNonPayeEmploymentRequestBody) =
+  private def validateBody(body: CreateAmendNonPayeEmploymentIncomeRequestBody) =
     validateNonNegativeNumber(
       amount = body.tips,
       path = "/tips"

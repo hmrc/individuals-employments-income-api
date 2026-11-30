@@ -27,6 +27,6 @@ import javax.inject.{Inject, Singleton}
 class CreateAmendOtherEmploymentIncomeValidatorFactory @Inject() (appConfig: EmploymentsAppConfig) {
 
   def validator(nino: String, taxYear: String, body: JsValue): Validator[CreateAmendOtherEmploymentIncomeRequest] =
-    new AmendOtherEmploymentValidator(nino, taxYear, body, appConfig)
+    new CreateAmendOtherEmploymentIncomeValidator(nino, taxYear, body, appConfig)
 
 }

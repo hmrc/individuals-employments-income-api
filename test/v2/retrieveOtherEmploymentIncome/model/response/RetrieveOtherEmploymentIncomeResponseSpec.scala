@@ -147,9 +147,9 @@ class RetrieveOtherEmploymentIncomeResponseSpec extends UnitSpec {
     Some(lumpSumsModel)
   )
 
-  "RetrieveOtherEmploymentResponse" when {
+  "RetrieveOtherEmploymentIncomeResponse" when {
     "read from valid JSON" should {
-      "produce the expected RetrieveOtherEmploymentResponse object" in {
+      "produce the expected RetrieveOtherEmploymentIncomeResponse object" in {
         Json
           .parse(
             """

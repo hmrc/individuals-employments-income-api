@@ -36,12 +36,12 @@ class DeleteOtherEmploymentIncomeController @Inject() (val authService: Enrolmen
                                                        val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
-  val endpointName = "delete-other-employment"
+  val endpointName = "delete-other-employment-income"
 
   implicit val endpointLogContext: EndpointLogContext =
     EndpointLogContext(
-      controllerName = "DeleteOtherEmploymentController",
-      endpointName = "deleteOtherEmployment"
+      controllerName = "DeleteOtherEmploymentIncomeController",
+      endpointName = "deleteOtherEmploymentIncome"
     )
 
   def deleteOtherEmployment(nino: String, taxYear: String): Action[AnyContent] =

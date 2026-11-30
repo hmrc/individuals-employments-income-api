@@ -23,11 +23,11 @@ class CreateAmendNonPayeEmploymentIncomeRequestBodySpec extends UnitSpec {
 
   private val json = Json.obj("tips" -> 1000.12)
 
-  private val model = CreateAmendNonPayeEmploymentRequestBody(1000.12)
+  private val model = CreateAmendNonPayeEmploymentIncomeRequestBody(1000.12)
 
   "reads" should {
     "turn JSON into a model" in {
-      json.as[CreateAmendNonPayeEmploymentRequestBody] shouldBe model
+      json.as[CreateAmendNonPayeEmploymentIncomeRequestBody] shouldBe model
     }
   }
 

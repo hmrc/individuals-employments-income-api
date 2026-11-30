@@ -21,7 +21,7 @@ import api.models.errors.*
 import api.utils.UnitSpec
 import config.MockEmploymentsAppConfig
 import play.api.libs.json.{JsObject, JsValue, Json}
-import v2.createAmendNonPayeEmploymentIncome.model.request.{CreateAmendNonPayeEmploymentIncomeRequest, CreateAmendNonPayeEmploymentRequestBody}
+import v2.createAmendNonPayeEmploymentIncome.model.request.{CreateAmendNonPayeEmploymentIncomeRequest, CreateAmendNonPayeEmploymentIncomeRequestBody}
 
 import java.time.{Clock, Instant, ZoneOffset}
 
@@ -61,7 +61,7 @@ class CreateAmendNonPayeEmploymentIncomeValidatorSpec extends UnitSpec with Mock
     "return a request object" when {
       "valid" in new Test {
         validate() shouldBe Right(
-          CreateAmendNonPayeEmploymentIncomeRequest(parsedNino, parsedTaxYear, CreateAmendNonPayeEmploymentRequestBody(validTips)))
+          CreateAmendNonPayeEmploymentIncomeRequest(parsedNino, parsedTaxYear, CreateAmendNonPayeEmploymentIncomeRequestBody(validTips)))
       }
     }
 
@@ -100,7 +100,7 @@ class CreateAmendNonPayeEmploymentIncomeValidatorSpec extends UnitSpec with Mock
       "a tax year in the current year is supplied if temporal validation is not enabled" in new Test {
         val ty = TaxYear.currentTaxYear
         validate(taxYear = ty.asMtd, temporalValidationEnabled = false) shouldBe
-          Right(CreateAmendNonPayeEmploymentIncomeRequest(parsedNino, ty, body = CreateAmendNonPayeEmploymentRequestBody(validTips)))
+          Right(CreateAmendNonPayeEmploymentIncomeRequest(parsedNino, ty, body = CreateAmendNonPayeEmploymentIncomeRequestBody(validTips)))
       }
     }
 

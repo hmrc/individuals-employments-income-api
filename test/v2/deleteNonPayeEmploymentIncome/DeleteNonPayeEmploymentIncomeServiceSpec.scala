@@ -40,12 +40,12 @@ class DeleteNonPayeEmploymentIncomeServiceSpec extends ServiceSpec {
 
   }
 
-  "DeleteNonPayeEmploymentService" when {
+  "DeleteNonPayeEmploymentIncomeService" when {
     "deleteNonPayeEmployment" must {
       "return correct result for a success" in new Test {
         val outcome = Right(ResponseWrapper(correlationId, ()))
 
-        MockDeleteNonPayeEmploymentConnector
+        MockDeleteNonPayeEmploymentIncomeConnector
           .deleteNonPayeEmployment(requestData)
           .returns(Future.successful(outcome))
 
@@ -58,7 +58,7 @@ class DeleteNonPayeEmploymentIncomeServiceSpec extends ServiceSpec {
           s"a $downstreamErrorCode error is returned from the service" in new Test {
             val outcome = Left(ErrorWrapper(correlationId, error))
 
-            MockDeleteNonPayeEmploymentConnector
+            MockDeleteNonPayeEmploymentIncomeConnector
               .deleteNonPayeEmployment(requestData)
               .returns(Future.successful(Left(ResponseWrapper(correlationId, DownstreamErrors.single(DownstreamErrorCode(downstreamErrorCode))))))
 

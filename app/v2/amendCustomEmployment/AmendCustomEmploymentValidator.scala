@@ -22,10 +22,10 @@ import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.*
-import common.validators.resolvers.ResolveEmploymentId
 import config.EmploymentsAppConfig
 import play.api.libs.json.JsValue
 import model.request.{AmendCustomEmploymentRequest, AmendCustomEmploymentRequestBody}
+import v2.common.validators.resolvers.ResolveEmploymentId
 
 import java.time.Clock
 

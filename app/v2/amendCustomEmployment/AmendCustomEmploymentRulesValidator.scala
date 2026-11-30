@@ -21,9 +21,9 @@ import api.controllers.validators.resolvers.*
 import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
-import common.validators.resolvers.CustomEmploymentDateValidator
 import model.request.{AmendCustomEmploymentRequest, AmendCustomEmploymentRequestBody}
-import common.validators.resolvers.EmploymentsIncomeValidators.*
+import v2.common.validators.resolvers.CustomEmploymentDateValidator
+import v2.common.validators.resolvers.EmploymentsIncomeValidators.*
 
 object AmendCustomEmploymentRulesValidator extends RulesValidator[AmendCustomEmploymentRequest] with ResolverSupport {
 

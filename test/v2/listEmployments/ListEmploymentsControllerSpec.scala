@@ -25,7 +25,7 @@ import play.api.Configuration
 import play.api.mvc.Result
 import v2.listEmployments.ListEmploymentsFixtures.mtdResponse
 import v2.listEmployments.model.request.ListEmploymentsRequest
-import v2.listEmployments.model.response.{Employment, ListEmploymentResponse}
+import v2.listEmployments.model.response.{Employment, ListEmploymentsResponse}
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -56,7 +56,7 @@ class ListEmploymentsControllerSpec
     employerName = "Vera Lynn"
   )
 
-  private val listEmploymentsResponseModel = ListEmploymentResponse(
+  private val listEmploymentsResponseModel = ListEmploymentsResponse(
     Some(Seq(hmrcEmploymentModel, hmrcEmploymentModel)),
     Some(Seq(customEmploymentModel, customEmploymentModel))
   )

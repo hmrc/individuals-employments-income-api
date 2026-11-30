@@ -27,12 +27,12 @@ import scala.concurrent.{ExecutionContext, Future}
 
 trait MockDeleteStudentLoanBIKConnector extends TestSuite with MockFactory {
 
-  val mockDeleteStudentLoansBIKConnector: DeleteStudentLoanBIKConnector = mock[DeleteStudentLoanBIKConnector]
+  val mockDeleteStudentLoanBIKConnector: DeleteStudentLoanBIKConnector = mock[DeleteStudentLoanBIKConnector]
 
-  object MockDeleteStudentLoansBIKConnector {
+  object MockDeleteStudentLoanBIKConnector {
 
     def delete(requestData: DeleteStudentLoanBIKRequest): CallHandler[Future[DownstreamOutcome[Unit]]] =
-      (mockDeleteStudentLoansBIKConnector
+      (mockDeleteStudentLoanBIKConnector
         .delete(_: DeleteStudentLoanBIKRequest)(_: HeaderCarrier, _: ExecutionContext, _: String))
         .expects(requestData, *, *, *)
 

@@ -48,13 +48,13 @@ class RetrieveStudentLoanBIKServiceSpec extends ServiceSpec {
     employmentId = EmploymentId("4557ecb5-fd32-48cc-81f5-e6acd1099f3c")
   )
 
-  "RetrieveStudentLoanBIKSpec" when {
+  "RetrieveStudentLoanBIKService" when {
     "the downstream retrieve request is successful" must {
       "return a success result" in new Test {
         val outcome: Right[Nothing, ResponseWrapper[RetrieveStudentLoanBIKResponse]] =
           Right(ResponseWrapper(correlationId, responseModel))
 
-        RetrieveStudentLoanBIKConnector
+        MockRetrieveStudentLoanBIKConnector
           .retrieveStudentLoanBIK(retrieveRequest)
           .returns(Future.successful(outcome))
 
@@ -64,7 +64,7 @@ class RetrieveStudentLoanBIKServiceSpec extends ServiceSpec {
       "map errors according to spec" when {
         def serviceError(downstreamErrorCode: String, error: MtdError): Unit = {
           s"downstream returns $downstreamErrorCode" in new Test {
-            RetrieveStudentLoanBIKConnector
+            MockRetrieveStudentLoanBIKConnector
               .retrieveStudentLoanBIK(retrieveRequest)
               .returns(Future.successful(Left(ResponseWrapper(correlationId, DownstreamErrors.single(DownstreamErrorCode(downstreamErrorCode))))))
 

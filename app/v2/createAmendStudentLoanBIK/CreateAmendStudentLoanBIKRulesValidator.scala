@@ -20,7 +20,7 @@ import api.controllers.validators.RulesValidator
 import api.models.errors.MtdError
 import cats.data.Validated
 import v2.createAmendStudentLoanBIK.model.request.{CreateAmendStudentLoanBIKRequest, CreateAmendStudentLoanBIKRequestBody}
-import common.validators.resolvers.EmploymentsIncomeValidators.validateNonNegativeNumber
+import v2.common.validators.resolvers.EmploymentsIncomeValidators.validateNonNegativeNumber
 
 object CreateAmendStudentLoanBIKRulesValidator extends RulesValidator[CreateAmendStudentLoanBIKRequest] {
 

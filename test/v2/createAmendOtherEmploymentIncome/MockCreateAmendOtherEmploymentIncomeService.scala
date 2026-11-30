@@ -29,7 +29,7 @@ trait MockCreateAmendOtherEmploymentIncomeService extends TestSuite with MockFac
 
   val mockCreateAmendOtherEmploymentIncomeService: CreateAmendOtherEmploymentIncomeService = mock[CreateAmendOtherEmploymentIncomeService]
 
-  object MockAmendOtherEmploymentService {
+  object MockCreateAmendOtherEmploymentIncomeService {
 
     def amend(requestData: CreateAmendOtherEmploymentIncomeRequest): CallHandler[Future[ServiceOutcome[Unit]]] = {
       (mockCreateAmendOtherEmploymentIncomeService

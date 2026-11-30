@@ -18,4 +18,4 @@ package v2.createAmendOtherEmploymentIncome.model.request
 
 import api.models.domain.{Nino, TaxYear}
 
-case class CreateAmendOtherEmploymentIncomeRequest(nino: Nino, taxYear: TaxYear, body: AmendOtherEmploymentRequestBody)
+case class CreateAmendOtherEmploymentIncomeRequest(nino: Nino, taxYear: TaxYear, body: CreateAmendOtherEmploymentIncomeRequestBody)

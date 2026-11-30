@@ -23,7 +23,7 @@ import common.connectors.EmploymentsConnectorSpec
 import config.MockEmploymentsAppConfig
 import uk.gov.hmrc.http.StringContextOps
 import v2.listEmployments.model.request.ListEmploymentsRequest
-import v2.listEmployments.model.response.{Employment, ListEmploymentResponse}
+import v2.listEmployments.model.response.{Employment, ListEmploymentsResponse}
 
 import scala.concurrent.Future
 
@@ -34,7 +34,7 @@ class ListEmploymentsConnectorSpec extends EmploymentsConnectorSpec {
 
   val request: ListEmploymentsRequest = ListEmploymentsRequest(Nino(nino), TaxYear.fromMtd(taxYear))
 
-  private val validResponse = ListEmploymentResponse(
+  private val validResponse = ListEmploymentsResponse(
     employments = Some(
       Seq(
         Employment(

@@ -27,14 +27,14 @@ import scala.concurrent.{ExecutionContext, Future}
 
 trait MockDeleteOtherEmploymentIncomeConnector extends TestSuite with MockFactory {
 
-  val deleteOtherEmploymentIncomeConnector: DeleteOtherEmploymentIncomeConnector =
+  val mockDeleteOtherEmploymentIncomeConnector: DeleteOtherEmploymentIncomeConnector =
     mock[DeleteOtherEmploymentIncomeConnector]
 
-  object DeleteOtherEmploymentIncomeConnector {
+  object MockDeleteOtherEmploymentIncomeConnector {
 
     def deleteOtherEmploymentIncome(request: DeleteOtherEmploymentIncomeRequest): CallHandler[Future[DownstreamOutcome[Unit]]] = {
       (
-        deleteOtherEmploymentIncomeConnector
+        mockDeleteOtherEmploymentIncomeConnector
           .deleteOtherEmploymentIncome(_: DeleteOtherEmploymentIncomeRequest)(
             _: HeaderCarrier,
             _: ExecutionContext,

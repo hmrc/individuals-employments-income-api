@@ -22,7 +22,7 @@ import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
 import v2.listEmployments.model.request.ListEmploymentsRequest
-import v2.listEmployments.model.response.{Employment, ListEmploymentResponse}
+import v2.listEmployments.model.response.{Employment, ListEmploymentsResponse}
 
 import scala.concurrent.Future
 
@@ -33,7 +33,7 @@ class ListEmploymentsServiceSpec extends ServiceSpec {
 
   private val requestData = ListEmploymentsRequest(Nino(nino), taxYear)
 
-  private val validResponse = ListEmploymentResponse(
+  private val validResponse = ListEmploymentsResponse(
     employments = Some(
       Seq(
         Employment(

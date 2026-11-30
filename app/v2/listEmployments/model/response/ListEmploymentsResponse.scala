@@ -20,15 +20,15 @@ import common.utils.JsonUtils
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.*
 
-case class ListEmploymentResponse(employments: Option[Seq[Employment]], customEmployments: Option[Seq[Employment]])
+case class ListEmploymentsResponse(employments: Option[Seq[Employment]], customEmployments: Option[Seq[Employment]])
 
-object ListEmploymentResponse extends JsonUtils {
+object ListEmploymentsResponse extends JsonUtils {
 
-  implicit val writes: OWrites[ListEmploymentResponse] = Json.writes
+  implicit val writes: OWrites[ListEmploymentsResponse] = Json.writes
 
-  implicit val reads: Reads[ListEmploymentResponse] = (
+  implicit val reads: Reads[ListEmploymentsResponse] = (
     (JsPath \ "employments").readNullable[Seq[Employment]].mapEmptySeqToNone and
       (JsPath \ "customerDeclaredEmployments").readNullable[Seq[Employment]].mapEmptySeqToNone
-  )((employments, customerEmployments) => ListEmploymentResponse(employments, customerEmployments))
+  )((employments, customerEmployments) => ListEmploymentsResponse(employments, customerEmployments))
 
 }

@@ -31,7 +31,7 @@ class RetrieveNonPayeEmploymentIncomeConnectorSpec extends EmploymentsConnectorS
 
   val nino: String = "AA111111A"
 
-  "RetrieveNonPayeEmploymentConnectorSpec" when {
+  "RetrieveNonPayeEmploymentIncomeConnector" when {
     "retrieveUKDividendsIncomeAnnualSummary is called" must {
       "return a 200 for success scenario" in new Api1661Test with Test {
         def taxYear: TaxYear = TaxYear.fromMtd("2018-19")
@@ -61,7 +61,7 @@ class RetrieveNonPayeEmploymentIncomeConnectorSpec extends EmploymentsConnectorS
   }
 
   trait Test extends EmploymentsConnectorTest {
-    slef: ConnectorTest & MockEmploymentsAppConfig =>
+    self: ConnectorTest & MockEmploymentsAppConfig =>
     def taxYear: TaxYear
 
     protected val connector: RetrieveNonPayeEmploymentIncomeConnector =

@@ -21,18 +21,18 @@ import api.models.domain.{Nino, TaxYear}
 import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
-import v2.createAmendOtherEmploymentIncome.model.request.{AmendOtherEmploymentRequestBody, CreateAmendOtherEmploymentIncomeRequest}
+import v2.createAmendOtherEmploymentIncome.model.request.{CreateAmendOtherEmploymentIncomeRequestBody, CreateAmendOtherEmploymentIncomeRequest}
 
 import scala.concurrent.Future
 
 class CreateAmendOtherEmploymentIncomeServiceSpec extends ServiceSpec {
 
-  "AmendOtherEmploymentService" should {
+  "CreateAmendOtherEmploymentIncomeService" should {
     "amendOtherEmployment" must {
       "return correct result for a success" in new Test {
         val outcome = Right(ResponseWrapper(correlationId, ()))
 
-        MockAmendOtherEmploymentConnector
+        MockCreateAmendOtherEmploymentIncomeConnector
           .amendOtherEmployment(createAmendOtherEmploymentIncomeRequest)
           .returns(Future.successful(outcome))
 
@@ -43,7 +43,7 @@ class CreateAmendOtherEmploymentIncomeServiceSpec extends ServiceSpec {
         def serviceError(downstreamErrorCode: String, error: MtdError): Unit =
           s"a $downstreamErrorCode error is returned from the service" in new Test {
 
-            MockAmendOtherEmploymentConnector
+            MockCreateAmendOtherEmploymentIncomeConnector
               .amendOtherEmployment(createAmendOtherEmploymentIncomeRequest)
               .returns(Future.successful(Left(ResponseWrapper(correlationId, DownstreamErrors.single(DownstreamErrorCode(downstreamErrorCode))))))
 
@@ -76,7 +76,7 @@ class CreateAmendOtherEmploymentIncomeServiceSpec extends ServiceSpec {
 
     private val nino        = Nino("AA112233A")
     private val taxYear     = TaxYear.fromMtd("2019-20")
-    private val requestBody = AmendOtherEmploymentRequestBody(None, None, None, None, None)
+    private val requestBody = CreateAmendOtherEmploymentIncomeRequestBody(None, None, None, None, None)
 
     val createAmendOtherEmploymentIncomeRequest: CreateAmendOtherEmploymentIncomeRequest = CreateAmendOtherEmploymentIncomeRequest(
       nino = nino,

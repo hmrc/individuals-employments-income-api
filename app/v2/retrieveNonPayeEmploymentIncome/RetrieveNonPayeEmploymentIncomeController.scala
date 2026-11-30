@@ -34,12 +34,12 @@ class RetrieveNonPayeEmploymentIncomeController @Inject() (val authService: Enro
                                                            val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
-  val endpointName = "retrieve-non-paye-employment"
+  val endpointName = "retrieve-non-paye-employment-income"
 
   implicit val endpointLogContext: EndpointLogContext =
     EndpointLogContext(
-      controllerName = "RetrieveNonPayeEmploymentController",
-      endpointName = "retrieveNonPayeEmployment"
+      controllerName = "RetrieveNonPayeEmploymentIncomeController",
+      endpointName = "retrieveNonPayeEmploymentIncome"
     )
 
   def retrieveNonPayeEmployment(nino: String, taxYear: String, source: Option[String]): Action[AnyContent] =

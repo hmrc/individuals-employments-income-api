@@ -31,7 +31,7 @@ trait MockRetrieveNonPayeEmploymentIncomeConnector extends TestSuite with MockFa
   val mockRetrieveNonPayeEmploymentIncomeConnector: RetrieveNonPayeEmploymentIncomeConnector =
     mock[RetrieveNonPayeEmploymentIncomeConnector]
 
-  object MockRetrieveNonPayeEmploymentConnector {
+  object MockRetrieveNonPayeEmploymentIncomeConnector {
 
     def retrieveNonPayeEmployment(
         requestData: RetrieveNonPayeEmploymentIncomeRequest): CallHandler[Future[DownstreamOutcome[RetrieveNonPayeEmploymentIncomeResponse]]] = {

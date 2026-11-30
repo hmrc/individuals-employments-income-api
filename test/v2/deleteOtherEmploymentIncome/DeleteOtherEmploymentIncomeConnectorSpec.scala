@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -39,7 +39,7 @@ class DeleteOtherEmploymentIncomeConnectorSpec extends ConnectorSpec with MockFe
   }
 
   "DeleteOtherEmploymentIncomeConnector" should {
-    "return a 200 result on delete" when {
+    "return a 204 result on delete" when {
       "the downstream call is successful and is tax year specific" in new IfsTest with Test with ConnectorTest {
         def taxYear: TaxYear                                  = TaxYear.fromMtd("2023-24")
         val deleteRequest: DeleteOtherEmploymentIncomeRequest = DeleteOtherEmploymentIncomeRequest(Nino(nino), taxYear)

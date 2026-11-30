@@ -30,7 +30,7 @@ trait MockRetrieveNonPayeEmploymentIncomeService extends TestSuite with MockFact
 
   val mockRetrieveNonPayeEmploymentIncomeService: RetrieveNonPayeEmploymentIncomeService = mock[RetrieveNonPayeEmploymentIncomeService]
 
-  object MockRetrieveNonPayeEmploymentService {
+  object MockRetrieveNonPayeEmploymentIncomeService {
 
     def retrieveNonPayeEmployment(
         requestData: RetrieveNonPayeEmploymentIncomeRequest): CallHandler[Future[ServiceOutcome[RetrieveNonPayeEmploymentIncomeResponse]]] = {

@@ -22,7 +22,7 @@ import org.scalamock.scalatest.MockFactory
 import org.scalatest.TestSuite
 import uk.gov.hmrc.http.HeaderCarrier
 import v2.listEmployments.model.request.ListEmploymentsRequest
-import v2.listEmployments.model.response.ListEmploymentResponse
+import v2.listEmployments.model.response.ListEmploymentsResponse
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -32,7 +32,7 @@ trait MockListEmploymentsConnector extends TestSuite with MockFactory {
 
   object MockListEmploymentsConnector {
 
-    def listEmployments(requestData: ListEmploymentsRequest): CallHandler[Future[DownstreamOutcome[ListEmploymentResponse]]] = {
+    def listEmployments(requestData: ListEmploymentsRequest): CallHandler[Future[DownstreamOutcome[ListEmploymentsResponse]]] = {
       (mockListEmploymentsConnector
         .listEmployments(_: ListEmploymentsRequest)(_: HeaderCarrier, _: ExecutionContext, _: String))
         .expects(requestData, *, *, *)

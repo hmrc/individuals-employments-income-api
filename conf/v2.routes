@@ -17,8 +17,8 @@ GET        /:nino/:taxYear/:employmentId                                 v2.retr
 POST       /:nino/:taxYear/:employmentId/ignore                          v2.ignoreEmployment.IgnoreEmploymentController.ignoreEmployment(nino: String, taxYear: String, employmentId: String)
 POST       /:nino/:taxYear/:employmentId/unignore                        v2.unignoreEmployment.UnignoreEmploymentController.unignoreEmployment(nino: String, taxYear: String, employmentId: String)
 
-PUT        /:nino/:taxYear/:employmentId/financial-details               v2.createAmendEmploymentAndFinancialDetails.CreateAmendEmploymentAndFinancialDetailsController.amendFinancialDetails(nino: String, taxYear: String, employmentId: String)
-DELETE     /:nino/:taxYear/:employmentId/financial-details               v2.deleteEmploymentAndFinancialDetails.DeleteEmploymentAndFinancialDetailsController.deleteEmploymentFinancialDetails(nino: String, taxYear: String, employmentId: String)
+PUT        /:nino/:taxYear/:employmentId/financial-details               v2.createAmendEmploymentFinancialDetails.CreateAmendEmploymentFinancialDetailsController.amendFinancialDetails(nino: String, taxYear: String, employmentId: String)
+DELETE     /:nino/:taxYear/:employmentId/financial-details               v2.deleteEmploymentFinancialDetails.DeleteEmploymentFinancialDetailsController.deleteEmploymentFinancialDetails(nino: String, taxYear: String, employmentId: String)
 GET        /:nino/:taxYear/:employmentId/financial-details               v2.retrieveEmploymentAndFinancialDetails.RetrieveEmploymentAndFinancialDetailsController.retrieve(nino: String, taxYear: String, employmentId: String, source: Option[String])
 
 # Student Loan Benefits in Kind

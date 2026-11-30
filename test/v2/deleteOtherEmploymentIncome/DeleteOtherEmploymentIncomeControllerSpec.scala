@@ -47,7 +47,7 @@ class DeleteOtherEmploymentIncomeControllerSpec
     taxYear = TaxYear.fromMtd(taxYear)
   )
 
-  "DeleteOtherEmploymentController" should {
+  "DeleteOtherEmploymentIncomeController" should {
     "return a successful response with status 204 (No Content)" when {
       "the request received is valid" in new Test {
         willUseValidator(returningSuccess(requestData))

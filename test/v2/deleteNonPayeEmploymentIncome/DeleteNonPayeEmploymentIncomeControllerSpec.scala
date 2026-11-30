@@ -47,12 +47,12 @@ class DeleteNonPayeEmploymentIncomeControllerSpec
     taxYear = TaxYear.fromMtd(taxYear)
   )
 
-  "DeleteNonPayeEmploymentController" when {
+  "DeleteNonPayeEmploymentIncomeController" when {
     "return a successful response with status 204 (No Content)" when {
       "the request received is valid" in new Test {
         willUseValidator(returningSuccess(requestData))
 
-        MockDeleteNonPayeEmploymentService
+        MockDeleteNonPayeEmploymentIncomeService
           .deleteNonPayeEmployment(requestData)
           .returns(Future.successful(Right(ResponseWrapper(correlationId, ()))))
 
@@ -70,7 +70,7 @@ class DeleteNonPayeEmploymentIncomeControllerSpec
       "service returns an error" in new Test {
         willUseValidator(returningSuccess(requestData))
 
-        MockDeleteNonPayeEmploymentService
+        MockDeleteNonPayeEmploymentIncomeService
           .deleteNonPayeEmployment(requestData)
           .returns(Future.successful(Left(ErrorWrapper(correlationId, RuleTaxYearNotSupportedError))))
 

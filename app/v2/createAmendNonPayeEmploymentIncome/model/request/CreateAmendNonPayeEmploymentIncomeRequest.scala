@@ -18,4 +18,4 @@ package v2.createAmendNonPayeEmploymentIncome.model.request
 
 import api.models.domain.{Nino, TaxYear}
 
-case class CreateAmendNonPayeEmploymentIncomeRequest(nino: Nino, taxYear: TaxYear, body: CreateAmendNonPayeEmploymentRequestBody)
+case class CreateAmendNonPayeEmploymentIncomeRequest(nino: Nino, taxYear: TaxYear, body: CreateAmendNonPayeEmploymentIncomeRequestBody)

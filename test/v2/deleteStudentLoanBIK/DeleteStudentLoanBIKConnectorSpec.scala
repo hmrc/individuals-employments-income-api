@@ -32,7 +32,7 @@ class DeleteStudentLoanBIKConnectorSpec extends ConnectorSpec {
   private val downstreamTaxYear: String = "24-25"
   private val employmentId              = "4557ecb5-fd32-48cc-81f5-e6acd1099f3c"
 
-  "DeleteStudentLoansBIKConnector" should {
+  "DeleteStudentLoanBIKConnector" should {
     "return a 204 result on delete" in new HipTest with Test {
 
       willDelete(url"$baseUrl/itsa/income-tax/v1/$downstreamTaxYear/student-loan/payrolled-benefits/$nino/$employmentId") returns Future

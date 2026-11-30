@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,15 +28,15 @@ import scala.concurrent.{ExecutionContext, Future}
 
 trait MockRetrieveOtherEmploymentIncomeConnector extends TestSuite with MockFactory {
 
-  val retrieveOtherEmploymentIncomeConnector: RetrieveOtherEmploymentIncomeConnector =
+  val mockRetrieveOtherEmploymentIncomeConnector: RetrieveOtherEmploymentIncomeConnector =
     mock[RetrieveOtherEmploymentIncomeConnector]
 
-  object RetrieveOtherEmploymentIncomeConnector {
+  object MockRetrieveOtherEmploymentIncomeConnector {
 
     def retrieveOtherEmploymentIncome(
         request: RetrieveOtherEmploymentIncomeRequest): CallHandler[Future[DownstreamOutcome[RetrieveOtherEmploymentIncomeResponse]]] = {
       (
-        retrieveOtherEmploymentIncomeConnector
+        mockRetrieveOtherEmploymentIncomeConnector
           .retrieveOtherEmploymentIncome(_: RetrieveOtherEmploymentIncomeRequest)(
             _: HeaderCarrier,
             _: ExecutionContext,

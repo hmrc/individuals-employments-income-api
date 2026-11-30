@@ -246,7 +246,7 @@ class CreateAmendOtherEmploymentIncomeControllerSpec
     )
   )
 
-  val amendOtherEmploymentRequestBody: AmendOtherEmploymentRequestBody = AmendOtherEmploymentRequestBody(
+  val createAmendOtherEmploymentIncomeRequestBody: CreateAmendOtherEmploymentIncomeRequestBody = CreateAmendOtherEmploymentIncomeRequestBody(
     shareOption = Some(shareOptionItem),
     sharesAwardedOrReceived = Some(sharesAwardedOrReceivedItem),
     disability = Some(disability),
@@ -257,15 +257,15 @@ class CreateAmendOtherEmploymentIncomeControllerSpec
   val requestData: CreateAmendOtherEmploymentIncomeRequest = CreateAmendOtherEmploymentIncomeRequest(
     nino = Nino(validNino),
     taxYear = TaxYear.fromMtd(taxYear),
-    body = amendOtherEmploymentRequestBody
+    body = createAmendOtherEmploymentIncomeRequestBody
   )
 
-  "AmendOtherEmploymentController" should {
+  "CreateAmendOtherEmploymentIncomeController" should {
     "return a successful response with status 200 (OK)" when {
       "the request received is valid" in new Test {
         willUseValidator(returningSuccess(requestData))
 
-        MockAmendOtherEmploymentService
+        MockCreateAmendOtherEmploymentIncomeService
           .amend(requestData)
           .returns(Future.successful(Right(ResponseWrapper(correlationId, ()))))
 
@@ -286,7 +286,7 @@ class CreateAmendOtherEmploymentIncomeControllerSpec
       "the service returns an error" in new Test {
         willUseValidator(returningSuccess(requestData))
 
-        MockAmendOtherEmploymentService
+        MockCreateAmendOtherEmploymentIncomeService
           .amend(requestData)
           .returns(Future.successful(Left(ErrorWrapper(correlationId, RuleTaxYearNotSupportedError))))
 

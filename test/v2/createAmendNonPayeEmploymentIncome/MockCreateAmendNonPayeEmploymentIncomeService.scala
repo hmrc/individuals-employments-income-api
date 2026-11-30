@@ -29,7 +29,7 @@ trait MockCreateAmendNonPayeEmploymentIncomeService extends TestSuite with MockF
 
   val mockService: CreateAmendNonPayeEmploymentIncomeService = mock[CreateAmendNonPayeEmploymentIncomeService]
 
-  object MockCreateAmendNonPayeEmploymentService {
+  object MockCreateAmendNonPayeEmploymentIncomeService {
 
     def createAndAmend(requestData: CreateAmendNonPayeEmploymentIncomeRequest): CallHandler[Future[ServiceOutcome[Unit]]] = {
       (mockService

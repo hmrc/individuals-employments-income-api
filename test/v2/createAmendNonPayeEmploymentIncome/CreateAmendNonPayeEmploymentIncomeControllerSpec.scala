@@ -26,7 +26,7 @@ import api.services.MockAuditService
 import play.api.Configuration
 import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.Result
-import v2.createAmendNonPayeEmploymentIncome.model.request.{CreateAmendNonPayeEmploymentIncomeRequest, CreateAmendNonPayeEmploymentRequestBody}
+import v2.createAmendNonPayeEmploymentIncome.model.request.{CreateAmendNonPayeEmploymentIncomeRequest, CreateAmendNonPayeEmploymentIncomeRequestBody}
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -49,7 +49,7 @@ class CreateAmendNonPayeEmploymentIncomeControllerSpec
       |""".stripMargin
   )
 
-  val requestModel: CreateAmendNonPayeEmploymentRequestBody = CreateAmendNonPayeEmploymentRequestBody(
+  val requestModel: CreateAmendNonPayeEmploymentIncomeRequestBody = CreateAmendNonPayeEmploymentIncomeRequestBody(
     tips = 100.23
   )
 
@@ -59,12 +59,12 @@ class CreateAmendNonPayeEmploymentIncomeControllerSpec
     body = requestModel
   )
 
-  "CreateAmendNonPayeEmploymentController" should {
+  "CreateAmendNonPayeEmploymentIncomeController" should {
     "return a successful response with status 204 (NO_CONTENT)" when {
       "the request received is valid" in new Test {
         willUseValidator(returningSuccess(requestData))
 
-        MockCreateAmendNonPayeEmploymentService
+        MockCreateAmendNonPayeEmploymentIncomeService
           .createAndAmend(requestData)
           .returns(Future.successful(Right(ResponseWrapper(correlationId, ()))))
 
@@ -85,7 +85,7 @@ class CreateAmendNonPayeEmploymentIncomeControllerSpec
       "the service returns an error" in new Test {
         willUseValidator(returningSuccess(requestData))
 
-        MockCreateAmendNonPayeEmploymentService
+        MockCreateAmendNonPayeEmploymentIncomeService
           .createAndAmend(requestData)
           .returns(Future.successful(Left(ErrorWrapper(correlationId, RuleTaxYearNotSupportedError))))
 

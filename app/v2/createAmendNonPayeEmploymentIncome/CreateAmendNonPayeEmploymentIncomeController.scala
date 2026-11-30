@@ -38,12 +38,12 @@ class CreateAmendNonPayeEmploymentIncomeController @Inject() (val authService: E
                                                               val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
-  val endpointName = "create-amend-non-paye-employment"
+  val endpointName = "create-amend-non-paye-employment-income"
 
   implicit val endpointLogContext: EndpointLogContext =
     EndpointLogContext(
-      controllerName = "CreateAmendNonPayeEmploymentController",
-      endpointName = "createAmendNonPayeEmployment"
+      controllerName = "CreateAmendNonPayeEmploymentIncomeController",
+      endpointName = "createAmendNonPayeEmploymentIncome"
     )
 
   def createAmendNonPayeEmployment(nino: String, taxYear: String): Action[JsValue] =

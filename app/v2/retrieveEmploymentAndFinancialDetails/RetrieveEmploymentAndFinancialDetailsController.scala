@@ -39,7 +39,7 @@ class RetrieveEmploymentAndFinancialDetailsController @Inject() (val authService
   implicit val endpointLogContext: EndpointLogContext =
     EndpointLogContext(
       controllerName = "RetrieveEmploymentAndFinancialDetailsController",
-      endpointName = "retrieveEmploymentAndFinancialDetailsController"
+      endpointName = "retrieveEmploymentAndFinancialDetails"
     )
 
   def retrieve(nino: String, taxYear: String, employmentId: String, source: Option[String]): Action[AnyContent] =

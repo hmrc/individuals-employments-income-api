@@ -22,7 +22,7 @@ import api.models.domain.TaxYear
 import api.models.errors.MtdError
 import cats.data.Validated
 import cats.implicits.catsSyntaxTuple3Semigroupal
-import common.validators.resolvers.ResolveEmploymentId
+import v2.common.validators.resolvers.ResolveEmploymentId
 import v2.retrieveStudentLoanBIK.model.request.RetrieveStudentLoanBIKRequest
 
 class RetrieveStudentLoanBIKValidator(nino: String, taxYear: String, employmentId: String)

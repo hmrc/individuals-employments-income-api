@@ -29,7 +29,7 @@ trait MockDeleteNonPayeEmploymentIncomeService extends TestSuite with MockFactor
 
   val mockDeleteNonPayeEmploymentIncomeService: DeleteNonPayeEmploymentIncomeService = mock[DeleteNonPayeEmploymentIncomeService]
 
-  object MockDeleteNonPayeEmploymentService {
+  object MockDeleteNonPayeEmploymentIncomeService {
 
     def deleteNonPayeEmployment(requestData: DeleteNonPayeEmploymentIncomeRequest): CallHandler[Future[ServiceOutcome[Unit]]] = {
       (

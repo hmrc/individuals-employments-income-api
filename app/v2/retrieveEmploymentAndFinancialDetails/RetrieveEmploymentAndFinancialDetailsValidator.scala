@@ -24,9 +24,9 @@ import cats.data.Validated
 import cats.implicits.*
 import common.errors.SourceFormatError
 import common.models.domain.MtdSourceEnum
-import common.validators.resolvers.ResolveEmploymentId
 import config.EmploymentsAppConfig
 import model.request.RetrieveEmploymentAndFinancialDetailsRequest
+import v2.common.validators.resolvers.ResolveEmploymentId
 
 object RetrieveEmploymentAndFinancialDetailsValidator {
 

@@ -50,7 +50,7 @@ class CreateAmendNonPayeEmploymentIncomeServiceSpec extends ServiceSpec {
     "return correct result for a success" in new Test {
       val outcome = Right(ResponseWrapper(correlationId, ()))
 
-      MockCreateAmendNonPayeEmploymentConnector
+      MockCreateAmendNonPayeEmploymentIncomeConnector
         .createAndAmend(request)
         .returns(Future.successful(outcome))
 
@@ -62,7 +62,7 @@ class CreateAmendNonPayeEmploymentIncomeServiceSpec extends ServiceSpec {
       def serviceError(downstreamErrorCode: String, error: MtdError): Unit =
         s"a $downstreamErrorCode error is returned from the connector" in new Test {
 
-          MockCreateAmendNonPayeEmploymentConnector
+          MockCreateAmendNonPayeEmploymentIncomeConnector
             .createAndAmend(request)
             .returns(Future.successful(Left(ResponseWrapper(correlationId, DownstreamErrors.single(DownstreamErrorCode(downstreamErrorCode))))))
 

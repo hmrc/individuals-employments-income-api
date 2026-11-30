@@ -18,12 +18,12 @@ package v2.createAmendOtherEmploymentIncome.model.request
 
 import play.api.libs.json.{Json, OFormat}
 
-case class AmendOtherEmploymentRequestBody(shareOption: Option[Seq[AmendShareOptionItem]],
-                                           sharesAwardedOrReceived: Option[Seq[AmendSharesAwardedOrReceivedItem]],
-                                           disability: Option[AmendCommonOtherEmployment],
-                                           foreignService: Option[AmendCommonOtherEmployment],
-                                           lumpSums: Option[Seq[AmendLumpSums]])
+case class CreateAmendOtherEmploymentIncomeRequestBody(shareOption: Option[Seq[AmendShareOptionItem]],
+                                                       sharesAwardedOrReceived: Option[Seq[AmendSharesAwardedOrReceivedItem]],
+                                                       disability: Option[AmendCommonOtherEmployment],
+                                                       foreignService: Option[AmendCommonOtherEmployment],
+                                                       lumpSums: Option[Seq[AmendLumpSums]])
 
-object AmendOtherEmploymentRequestBody {
-  given OFormat[AmendOtherEmploymentRequestBody] = Json.format[AmendOtherEmploymentRequestBody]
+object CreateAmendOtherEmploymentIncomeRequestBody {
+  given OFormat[CreateAmendOtherEmploymentIncomeRequestBody] = Json.format[CreateAmendOtherEmploymentIncomeRequestBody]
 }

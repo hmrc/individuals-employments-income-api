@@ -30,7 +30,7 @@ trait MockRetrieveStudentLoanBIKConnector extends TestSuite with MockFactory {
 
   val mockRetrieveStudentLoanBIKConnector: RetrieveStudentLoanBIKConnector = mock[RetrieveStudentLoanBIKConnector]
 
-  object RetrieveStudentLoanBIKConnector {
+  object MockRetrieveStudentLoanBIKConnector {
 
     def retrieveStudentLoanBIK(requestData: RetrieveStudentLoanBIKRequest): CallHandler[Future[DownstreamOutcome[RetrieveStudentLoanBIKResponse]]] = {
       (
