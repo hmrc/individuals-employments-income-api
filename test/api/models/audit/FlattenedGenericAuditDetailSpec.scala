@@ -94,7 +94,7 @@ class FlattenedGenericAuditDetailSpec extends UnitSpec {
      """.stripMargin
   )
 
-  "FlattenedGenericAuditDetailSpec" when {
+  "FlattenedGenericAuditDetail" when {
     "written to JSON" should {
       "produce the expected JsObject" in {
         val result = Json.toJson(flattenedGenericAuditDetailSuccess)
