@@ -80,6 +80,7 @@ class AmendCustomEmploymentControllerISpec extends EmploymentsIBaseSpec {
         val response: WSResponse = await(request().withQueryStringParameters("taxYear" -> taxYear).put(requestBodyJson))
         response.status shouldBe OK
         response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -296,6 +297,7 @@ class AmendCustomEmploymentControllerISpec extends EmploymentsIBaseSpec {
             val response: WSResponse = await(request().withQueryStringParameters("taxYear" -> taxYear).put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -396,6 +398,7 @@ class AmendCustomEmploymentControllerISpec extends EmploymentsIBaseSpec {
             val response: WSResponse = await(request().withQueryStringParameters("taxYear" -> taxYear).put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -427,6 +430,7 @@ class AmendCustomEmploymentControllerISpec extends EmploymentsIBaseSpec {
             val response: WSResponse = await(request().withQueryStringParameters("taxYear" -> taxYear).put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

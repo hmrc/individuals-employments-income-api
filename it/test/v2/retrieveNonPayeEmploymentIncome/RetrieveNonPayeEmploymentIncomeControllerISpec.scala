@@ -44,6 +44,7 @@ class RetrieveNonPayeEmploymentIncomeControllerISpec extends EmploymentsIBaseSpe
         response.status shouldBe OK
         response.json shouldBe mtdResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made for a Tax Year Specific (TYS) tax year" in new TysIfsTest {
@@ -59,6 +60,7 @@ class RetrieveNonPayeEmploymentIncomeControllerISpec extends EmploymentsIBaseSpe
         response.status shouldBe OK
         response.json shouldBe mtdResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -86,6 +88,7 @@ class RetrieveNonPayeEmploymentIncomeControllerISpec extends EmploymentsIBaseSpe
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -114,6 +117,7 @@ class RetrieveNonPayeEmploymentIncomeControllerISpec extends EmploymentsIBaseSpe
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

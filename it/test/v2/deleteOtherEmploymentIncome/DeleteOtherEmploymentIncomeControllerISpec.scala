@@ -70,6 +70,7 @@ class DeleteOtherEmploymentIncomeControllerISpec extends EmploymentsIBaseSpec {
         val response: WSResponse = await(request().delete())
         response.status shouldBe NO_CONTENT
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid tys request is made" in new TysIfsTest {
@@ -84,6 +85,7 @@ class DeleteOtherEmploymentIncomeControllerISpec extends EmploymentsIBaseSpec {
         val response: WSResponse = await(request().delete())
         response.status shouldBe NO_CONTENT
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -106,6 +108,7 @@ class DeleteOtherEmploymentIncomeControllerISpec extends EmploymentsIBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -133,6 +136,7 @@ class DeleteOtherEmploymentIncomeControllerISpec extends EmploymentsIBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

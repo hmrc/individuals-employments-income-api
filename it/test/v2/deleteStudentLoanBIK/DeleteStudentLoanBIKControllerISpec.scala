@@ -68,6 +68,7 @@ class DeleteStudentLoanBIKControllerISpec extends EmploymentsIBaseSpec {
         val response: WSResponse = await(request().delete())
         response.status shouldBe NO_CONTENT
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -94,6 +95,7 @@ class DeleteStudentLoanBIKControllerISpec extends EmploymentsIBaseSpec {
             val response: WSResponse = await(request().delete())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -121,6 +123,7 @@ class DeleteStudentLoanBIKControllerISpec extends EmploymentsIBaseSpec {
             val response: WSResponse = await(request().delete())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

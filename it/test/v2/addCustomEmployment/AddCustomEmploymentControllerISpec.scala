@@ -98,6 +98,7 @@ class AddCustomEmploymentControllerISpec extends EmploymentsIBaseSpec {
         response.status shouldBe OK
         response.body[JsValue] shouldBe wrappedResponseJson
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -299,6 +300,7 @@ class AddCustomEmploymentControllerISpec extends EmploymentsIBaseSpec {
             val response: WSResponse = await(request().post(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -342,6 +344,7 @@ class AddCustomEmploymentControllerISpec extends EmploymentsIBaseSpec {
             val response: WSResponse = await(request().post(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -403,6 +406,7 @@ class AddCustomEmploymentControllerISpec extends EmploymentsIBaseSpec {
             val response: WSResponse = await(request().post(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

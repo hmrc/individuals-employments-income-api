@@ -44,6 +44,7 @@ class CreateAmendOtherEmploymentIncomeControllerISpec extends EmploymentsIBaseSp
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe OK
         response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request with a Tax Year Specific (TYS) tax year is made" in new TysIfsTest with Test {
@@ -58,6 +59,7 @@ class CreateAmendOtherEmploymentIncomeControllerISpec extends EmploymentsIBaseSp
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe OK
         response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -79,6 +81,7 @@ class CreateAmendOtherEmploymentIncomeControllerISpec extends EmploymentsIBaseSp
         val response: WSResponse = await(request().put(allInvalidValueRequestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(wrappedErrors)
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "complex error scenario" in new NonTysTest with Test {
@@ -92,6 +95,7 @@ class CreateAmendOtherEmploymentIncomeControllerISpec extends EmploymentsIBaseSp
         val response: WSResponse = await(request().put(iirOtherEmploymentIncomeAmendErrorsRequest))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe iirOtherEmploymentIncomeAmendErrorsResponse
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -118,6 +122,7 @@ class CreateAmendOtherEmploymentIncomeControllerISpec extends EmploymentsIBaseSp
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -166,6 +171,7 @@ class CreateAmendOtherEmploymentIncomeControllerISpec extends EmploymentsIBaseSp
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

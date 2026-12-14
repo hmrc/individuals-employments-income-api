@@ -76,6 +76,7 @@ class RetrieveEmploymentControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe mtdHmrcEnteredResponseWithNoDateIgnored
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made to retrieve hmrc entered employment with date ignored present" in new Test {
@@ -91,6 +92,7 @@ class RetrieveEmploymentControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe mtdHmrcEnteredResponseWithDateIgnored
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made to retrieve custom entered employment" in new Test {
@@ -106,6 +108,7 @@ class RetrieveEmploymentControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe mtdCustomEnteredResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -133,6 +136,7 @@ class RetrieveEmploymentControllerISpec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -161,6 +165,7 @@ class RetrieveEmploymentControllerISpec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
