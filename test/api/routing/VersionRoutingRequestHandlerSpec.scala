@@ -173,6 +173,48 @@ class VersionRoutingRequestHandlerSpec extends UnitSpec with Inside with MockApp
     }
   }
 
+  "Attaching correlation ID to the request attribute" should {
+    "attach the generated correlation ID to the returned RequestHeader and pass it to routing" in new Test {
+      val maybeAcceptHeader: Option[String] = Some("application/vnd.hmrc.4.0+json")
+
+      private val capturingRouter = Router.from { case req @ GET(p"/v4") =>
+        req.attrs.get(CorrelationIdKey) shouldBe Some(correlationId)
+        V4Handler
+      }
+
+      override protected val routingMap: VersionRoutingMap = new VersionRoutingMap {
+        override val defaultRouter: Router     = test.defaultRouter
+        override val map: Map[Version, Router] = Map(Version4 -> capturingRouter, Version3 -> v3Router)
+      }
+
+      MockedAppConfig.endpointsEnabled(Version4).returns(true).anyNumberOfTimes()
+
+      val (updatedRequest, handler): (RequestHeader, Handler) = requestHandler.handlerForRequest(buildRequest("/v4"))
+
+      updatedRequest.attrs.get(CorrelationIdKey) shouldBe Some(correlationId)
+      handler shouldBe V4Handler
+    }
+
+    "pass the request with CorrelationIdKey attached to the errorHandler when route is not found" in new Test {
+      val maybeAcceptHeader: Option[String] = Some("application/vnd.hmrc.4.0+json")
+
+      MockedAppConfig.endpointsEnabled(Version4).returns(true).anyNumberOfTimes()
+
+      (errorHandler.onClientError: (RequestHeader, Int, String) => Future[Result])
+        .expects(*, *, *)
+        .onCall { (req: RequestHeader, statusCode: Int, _: String) =>
+          statusCode shouldBe NOT_FOUND
+          req.attrs.get(CorrelationIdKey) shouldBe Some(correlationId)
+          Future.successful(Results.NotFound)
+        }
+
+      inside(requestHandler.handlerForRequest(buildRequest("/v4/unknown"))) { case (updatedRequest: RequestHeader, ea: EssentialAction) =>
+        val result: Accumulator[ByteString, Result] = ea.apply(updatedRequest)
+        status(result) shouldBe NOT_FOUND
+      }
+    }
+  }
+
   private abstract class Test {
 
     protected def maybeAcceptHeader: Option[String]
