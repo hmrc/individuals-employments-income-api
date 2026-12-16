@@ -117,6 +117,7 @@ class CreateAmendNonPayeEmploymentIncomeControllerISpec extends EmploymentsIBase
         val response: WSResponse = await(request.put(validRequestBodyJson))
         response.status shouldBe NO_CONTENT
         response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made for a TYS tax year" in new Test with TysIfsTest {
@@ -127,6 +128,7 @@ class CreateAmendNonPayeEmploymentIncomeControllerISpec extends EmploymentsIBase
         val response: WSResponse = await(request.put(validRequestBodyJson))
         response.status shouldBe NO_CONTENT
         response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -148,6 +150,7 @@ class CreateAmendNonPayeEmploymentIncomeControllerISpec extends EmploymentsIBase
             response.status shouldBe expectedStatus
             response.json shouldBe expectedErrors.fold(Json.toJson(expectedError))(errorWrapper => Json.toJson(errorWrapper))
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -179,6 +182,7 @@ class CreateAmendNonPayeEmploymentIncomeControllerISpec extends EmploymentsIBase
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

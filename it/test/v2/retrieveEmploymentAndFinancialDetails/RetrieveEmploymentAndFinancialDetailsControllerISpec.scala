@@ -98,6 +98,7 @@ class RetrieveEmploymentAndFinancialDetailsControllerISpec extends EmploymentsIB
         response.status shouldBe OK
         response.json shouldBe mtdJson
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "a valid request without employment source is made" in new HipTest {
@@ -115,6 +116,7 @@ class RetrieveEmploymentAndFinancialDetailsControllerISpec extends EmploymentsIB
         response.status shouldBe OK
         response.json shouldBe mtdJson
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -144,6 +146,7 @@ class RetrieveEmploymentAndFinancialDetailsControllerISpec extends EmploymentsIB
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -173,6 +176,7 @@ class RetrieveEmploymentAndFinancialDetailsControllerISpec extends EmploymentsIB
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

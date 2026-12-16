@@ -76,6 +76,7 @@ class UnignoreEmploymentControllerISpec extends EmploymentsIBaseSpec {
         val response: WSResponse = await(request().post(JsObject.empty))
         response.status shouldBe OK
         response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -100,6 +101,7 @@ class UnignoreEmploymentControllerISpec extends EmploymentsIBaseSpec {
           val response: WSResponse = await(request().post(JsObject.empty))
           response.status shouldBe expectedStatus
           response.json shouldBe Json.toJson(expectedBody)
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
       }
 
@@ -128,6 +130,7 @@ class UnignoreEmploymentControllerISpec extends EmploymentsIBaseSpec {
           val response: WSResponse = await(request().post(JsObject.empty))
           response.status shouldBe expectedStatus
           response.json shouldBe Json.toJson(expectedBody)
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
       }
 
